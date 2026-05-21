@@ -77,18 +77,25 @@ class TestBooksCollector:
         assert collector.get_books_genre() == expected_result
 
     
-    def test_get_books_for_children_return_books_without_age_rating(self):
+    def test_get_books_for_children_return_book_without_age_rating(self):
         collector = BooksCollector()
 
         collector.add_new_book('Мадагаскар')
-        collector.add_new_book('Оно')
-
         collector.set_book_genre('Мадагаскар', 'Мультфильмы')
-        collector.set_book_genre('Оно', 'Ужасы')
 
         books_for_children = collector.get_books_for_children()
 
         assert 'Мадагаскар' in books_for_children
+
+
+    def test_get_books_for_children_not_return_book_with_age_rating(self):
+        collector = BooksCollector()
+
+        collector.add_new_book('Оно')
+        collector.set_book_genre('Оно', 'Ужасы')
+
+        books_for_children = collector.get_books_for_children()
+
         assert 'Оно' not in books_for_children
 
     
